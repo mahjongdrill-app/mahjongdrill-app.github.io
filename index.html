@@ -19,6 +19,13 @@
 <meta name="twitter:description" content="何切る・ベタオリ・待ちの形・点数計算を、毎日10問から解説つきで。iPhone・基本無料。">
 <meta name="twitter:image" content="https://mahjongdrill-app.github.io/ogp.jpg">
 <meta name="description" content="麻雀ドリルは、何切る・ベタオリ・多面待ち・点数計算を毎日10問から練習できるリーチ麻雀の学習アプリです。">
+<link rel="canonical" href="https://mahjongdrill-app.github.io/">
+<link rel="alternate" hreflang="ja" href="https://mahjongdrill-app.github.io/">
+<link rel="alternate" hreflang="en" href="https://mahjongdrill-app.github.io/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://mahjongdrill-app.github.io/pt/">
+<link rel="alternate" hreflang="ko" href="https://mahjongdrill-app.github.io/ko/">
+<link rel="alternate" hreflang="zh-Hant" href="https://mahjongdrill-app.github.io/zh-hant/">
+<link rel="alternate" hreflang="x-default" href="https://mahjongdrill-app.github.io/en/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
@@ -205,6 +212,20 @@ summary:hover { color: var(--felt); padding-left: 6px; }
   .btn-gold::after, details[open] .ans { display: none; animation: none; }
   .btn-gold::after { display: none; }
 }
+
+/* ---- language switcher ---- */
+.nav { align-items: center; }
+.lang { position: relative; border: 0 !important; }
+.lang summary::after { content: none !important; }
+.lang summary { grid-template-columns: none; font-weight: 400; transition: none; }
+.lang summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--felt-muted); padding: 6px 9px; border-radius: 8px; white-space: nowrap; }
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary:hover, .lang[open] summary { color: var(--felt-ink); background: rgba(255,255,255,.07); padding-left: 9px; }
+.lang ul { position: absolute; right: 0; top: calc(100% + 8px); list-style: none; margin: 0; padding: 6px; min-width: 156px; background: var(--felt-deep); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; box-shadow: 0 14px 32px -10px rgba(0,0,0,.6); z-index: 30; }
+.lang a { display: block; padding: 7px 10px; border-radius: 8px; text-decoration: none; color: var(--felt-ink); font-size: 14px; line-height: 1.4; }
+.lang a:hover { background: rgba(255,255,255,.08); }
+.lang a[aria-current="page"] { color: var(--gold); font-weight: 700; }
+@media (max-width: 520px) { .brand { min-width: 0; flex: 0 1 auto; overflow: hidden; } .lang summary { padding: 6px 6px; font-size: 12px; } .brand { min-width: 0; flex: 0 1 auto; overflow: hidden; } }
 </style>
 
 <script>document.documentElement.classList.add('js');</script>
@@ -216,8 +237,9 @@ summary:hover { color: var(--felt); padding-left: 6px; }
     <a class="brand" href="#top"><span class="brand-tile" aria-hidden="true">中</span>麻雀ドリル</a>
     <nav class="nav" aria-label="ページ内">
       <a href="#features" class="opt">機能</a>
-      <a href="#support">よくある質問</a>
+      <a href="#support" class="opt">よくある質問</a>
       <a href="#contact" class="opt">お問い合わせ</a>
+      <details class="lang"><summary aria-label="言語: JA"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span>JA</span></summary><ul><li><a href="/" hreflang="ja" lang="ja" aria-current=page>日本語</a></li><li><a href="/en/" hreflang="en" lang="en">English</a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR">Português</a></li><li><a href="/ko/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li></ul></details>
       <a href="https://apps.apple.com/jp/app/id6833949984" class="nav-store" target="_blank" rel="noopener">App Store</a>
     </nav>
   </div>
@@ -582,6 +604,13 @@ summary:hover { color: var(--felt); padding-left: 6px; }
   function frame() { tick = false; var y = window.scrollY, h = d.scrollHeight - innerHeight; head.classList.toggle('scrolled', y > 10); bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, y / h) : 0) + ')'; }
   window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(frame); } }, { passive: true });
   frame();
+})();
+</script>
+<script>
+(function () {
+  var d = document.querySelector('.lang'); if (!d) return;
+  document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') d.open = false; });
 })();
 </script>
 </body>
