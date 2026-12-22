@@ -139,6 +139,18 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .feature.flip .feature-text { order: 0; }
 }
 
+/* ---- movies ---- */
+.movies .section-head { padding-bottom: 28px; }
+.movie-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; padding-bottom: 24px; }
+.movie { margin: 0; min-width: 0; }
+.movie video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 20px; background: #050d0a; box-shadow: 0 18px 40px -22px rgba(0,0,0,.6); }
+.movie figcaption { padding: 16px 2px 0; }
+.movie .kind { margin-bottom: 4px; }
+.movie .kind span { color: var(--muted); font-weight: 500; letter-spacing: .04em; }
+.movie h3 { font-family: var(--mincho); font-weight: 800; font-size: clamp(20px, 2.6vw, 25px); line-height: 1.4; margin: 0 0 6px; text-wrap: balance; }
+.movie p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 720px) { .movie-grid { grid-template-columns: 1fr; gap: 36px; justify-items: center; } .movie { width: 100%; max-width: 460px; } }
+
 /* ---- support ---- */
 .support { background: var(--paper-2); border-top: 1px solid var(--rule); margin-top: 40px; }
 .support .section-head { padding-top: 64px; }
@@ -302,6 +314,26 @@ summary:hover { color: var(--felt); padding-left: 6px; }
 
   <section class="strip" aria-label="收錄內容">
     <div class="wrap"><div><b>4<small>種</small></b><span>練習模式</span></div><div><b>800<small>題</small></b><span>基本題（各200題）</span></div><div><b>10<small>題</small></b><span>每日出題</span></div><div><b>11<small>種</small></b><span>語言</span></div></div>
+  </section>
+
+  <section class="movies" id="videos">
+    <div class="wrap">
+      <header class="section-head" data-rv>
+        <p class="eyebrow" style="color:var(--gold-ink)">MOVIE</p>
+        <h2>用影片看<br>日麻練習。</h2>
+        <p>共有測驗篇與對局工具篇兩支影片。播放時會有聲音。</p>
+      </header>
+      <div class="movie-grid">
+        <figure class="movie" data-rv>
+          <video controls playsinline preload="none" width="1080" height="1350" poster="/videos/zh-quiz.jpg" aria-label="這手牌，聽什麼？"><source src="/videos/zh-quiz.mp4" type="video/mp4"><a href="/videos/zh-quiz.mp4">無法播放影片。開啟檔案</a></video>
+          <figcaption><div class="kind">測驗篇<span>1分10秒</span></div><h3>這手牌，聽什麼？</h3><p>從六面聽的理由，到4種練習的解說畫面。</p></figcaption>
+        </figure>
+        <figure class="movie" data-rv>
+          <video controls playsinline preload="none" width="1080" height="1350" poster="/videos/zh-tools.jpg" aria-label="…那麼，多少點？"><source src="/videos/zh-tools.mp4" type="video/mp4"><a href="/videos/zh-tools.mp4">無法播放影片。開啟檔案</a></video>
+          <figcaption><div class="kind">對局工具篇<span>1分24秒</span></div><h3>…那麼，多少點？</h3><p>點數計算、計分、對戰記錄、成績表PDF與成績分析。</p></figcaption>
+        </figure>
+      </div>
+    </div>
   </section>
 
   <div class="wrap" id="features">
@@ -500,6 +532,13 @@ summary:hover { color: var(--felt); padding-left: 6px; }
   var d = document.querySelector('.lang'); if (!d) return;
   document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') d.open = false; });
+})();
+</script>
+<script>
+/* 片方の動画を再生したら、もう片方を止める */
+(function () {
+  var vs = document.querySelectorAll('.movie video');
+  vs.forEach(function (v) { v.addEventListener('play', function () { vs.forEach(function (o) { if (o !== v) o.pause(); }); }); });
 })();
 </script>
 </body>
